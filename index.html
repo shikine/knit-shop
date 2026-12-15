@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.mode=JSON.parse(localStorage.getItem("pp-mode"))==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.mode="light"}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petit Palais Mejiro</title>
+<meta name="claude:search" content="1980年代に東京・目白のアトリエで編まれ、未使用のまま保管されてきた手編みニットを一点ずつ販売するショップ。編み地の全面写真と縦書きの見出しから、編み目の寄りの写真、作品一覧、子ども服の贈り物案内へ進む。一覧は生成りの地に並んだ作品の糸の色がにじみ、種類で絞り込み、番号順か色の順（桃・赤・橙・黄・緑・青・紫、生成り・茶）に並べ替えられる。作品ページは糸の色に染まった地に毛糸玉で色を見せ、編み目の接写、番号・年代・編み手・素材・寸法・状態・来歴の記録、当時のタグ、ほかの作品が続く。白が既定で、ヘッダーのボタンでダークモードに切り替えられる。">
+<meta name="description" content="1980年代、東京・目白のアトリエで編まれ、未使用のまま保管されてきた手編みのニット。一点ずつ記録をつけてお届けします。">
+<meta property="og:title" content="Petit Palais Mejiro｜目白の手編み">
+<meta property="og:description" content="1980年代、東京・目白のアトリエで編まれ、未使用のまま保管されてきた手編みのニット。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#111315);--ink:light-dark(#1c1b19,#ecebe6);--mute:light-dark(#62615c,#a6a59f);
+--line:light-dark(#e3e1dc,#2b2d31);--kin:light-dark(#f4efe6,#1b1916);--mat:var(--kin);
+--s1:#4f88c6;--s2:#a9cdee;--s3:#eef4f8;--l1:#c9d3dd;--l2:#3b4654;
+--ai:light-dark(#1f3466,#17264c);--aiink:light-dark(#1f3466,#a9bbef);--beni:light-dark(#b3262f,#ff8a8f);
+--paper:#efe8d6;--pink:#2b2721;
+--mc:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+--tw:"Courier Prime",ui-monospace,"Courier New",monospace;--jp:"Zen Kaku Gothic New",system-ui,sans-serif}
+:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--jp);overflow-x:clip}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:var(--mc);font-weight:600;line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(28px,3.4vw,40px)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--beni);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.15}
+.logo b{font:600 21px/1.1 var(--mc)}
+.logo span{font-size:12px;color:var(--mute)}
+.top nav{display:flex;gap:2px;flex:none}
+.top nav a{text-decoration:none;font-size:15px;padding:10px 12px;white-space:nowrap;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--ink)}
+.right{display:flex;align-items:center;gap:6px;flex:none}
+.mode{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.mode:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.mode svg{width:20px;height:20px}
+
+/* framed photo */
+.mat{position:relative;background:var(--mat);padding:7%}
+.mat img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+
+/* hero：全面の編み地 */
+.hero{position:relative;margin:0;height:clamp(420px,68vh,720px);overflow:hidden;background:#3a2a2c;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,color-mix(in srgb,var(--s1) 35%,rgba(14,12,20,.66)),rgba(20,14,16,.15) 45%,rgba(20,14,16,0) 70%),linear-gradient(0deg,rgba(20,14,16,.45),rgba(20,14,16,0) 30%)}
+.hero h1{position:absolute;z-index:1;top:clamp(28px,6vh,64px);right:max(5vw,16px);writing-mode:vertical-rl;font:500 clamp(30px,3.6vw,50px)/1.6 var(--mc);letter-spacing:.08em;margin:0;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero figcaption{position:absolute;z-index:1;left:max(5vw,16px);bottom:18px;font-size:13px;color:#f1e9e6}
+.hero figcaption a{color:#fff}
+
+/* 糸の色 */
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:6px;vertical-align:-3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+
+/* intro */
+.intro{background:var(--kin)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
+.intro .lead{font:500 clamp(19px,1.8vw,22px)/1.9 var(--mc);margin:0 0 1.4em;max-width:30em}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;background:var(--ai);color:#fff;font-weight:700;text-decoration:none;border:1.5px solid var(--ai);cursor:pointer}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.facts{margin:30px 0 0;border-top:1px solid var(--line)}
+.facts div{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts b{flex:none;width:5.4em;font:600 20px/1.3 var(--mc)}
+.facts span{font-size:14px;color:var(--mute);line-height:1.5}
+.intro .tag{max-width:400px;justify-self:center;width:100%}
+
+/* 編み目 */
+.weave .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-bottom:18px}
+.weave .head p{margin:0;color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.strip a{display:block;text-decoration:none}
+.strip img{display:block;width:100%;aspect-ratio:1;object-fit:cover;transition:transform .4s}
+.strip a:hover img{transform:scale(1.04)}
+.strip .ph{overflow:hidden;border-radius:6px}
+.strip span{display:block;font-size:13px;line-height:1.5;margin-top:8px;color:var(--mute)}
+.strip b{display:block;font:700 13px/1.3 var(--tw);color:var(--ink)}
+
+/* 贈る */
+.gift{background:var(--kin)}
+.gift .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.gift img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.gift p{max-width:32em}
+
+/* paper tag (当時のタグ) */
+.tag{position:relative;background:var(--paper);color:var(--pink);font:400 15px/1.6 var(--tw);padding:14px 18px 14px 40px;border-radius:2px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.tag::before{content:"";position:absolute;left:15px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#1d1b18;box-shadow:0 0 0 2px #d9d0bb}
+.tag .t1{margin:0 0 4px;font-weight:700}
+.tag dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .5em}
+.tag dt::after{content:" :"}
+.tag dd{margin:0;font-family:var(--tw),var(--jp)}
+
+/* shop：生成りの地に、並んでいる作品の糸の色がにじむ。下の贈り物の帯へそのまま溶ける */
+#shop{background:radial-gradient(900px 560px at -4% 0%,color-mix(in srgb,var(--w0,#e9a0ae) 30%,transparent),transparent 70%),radial-gradient(860px 600px at 104% 16%,color-mix(in srgb,var(--w1,#5a9a98) 24%,transparent),transparent 72%),radial-gradient(1100px 640px at 36% 58%,color-mix(in srgb,var(--w2,#dca326) 14%,transparent),transparent 72%),var(--kin)}
+.shophead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:16px}
+.shophead h2{margin:0}
+.count{color:var(--mute);font-size:15px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 55%,transparent);cursor:pointer;font-size:15px;color:var(--ink);white-space:nowrap}
+.chip:hover{border-color:color-mix(in srgb,var(--ink) 42%,transparent)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--g);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.seg{display:inline-flex;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mute);font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-weight:700}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer;color:var(--mute)}
+.chk input{width:20px;height:20px;accent-color:var(--ai)}
+.note{font-size:13px;color:var(--mute);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:44px 24px}
+.card{display:block;text-decoration:none}
+.card .ph{position:relative;overflow:hidden;border-radius:6px;background:color-mix(in srgb,var(--c0,#d8cfc0) 35%,var(--kin));box-shadow:0 18px 32px -24px rgba(50,35,20,.6);transition:transform .4s,box-shadow .4s}
+.card:hover .ph{transform:translateY(-3px);box-shadow:0 26px 40px -24px rgba(50,35,20,.7)}
+.card .ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.sold{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);font:700 12px/1 var(--tw);letter-spacing:.06em;padding:7px 11px;border-radius:999px}
+.card.is-sold img{filter:grayscale(.6);opacity:.75}
+.ct{padding-top:14px;display:grid;gap:3px}
+.ct .no{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 13px/1.3 var(--tw);color:var(--mute)}
+.ct b{font:600 16px/1.5 var(--mc)}
+.balls{display:inline-flex;padding-left:4px}
+.balls .ball{width:15px;height:15px;margin-left:-4px;box-shadow:0 1px 3px rgba(40,25,10,.35)}
+.pr{font-size:15px}
+.empty{color:var(--mute)}
+
+/* story band */
+.story{background:linear-gradient(170deg,var(--ai),color-mix(in srgb,var(--ai) 72%,var(--s1)));color:#fff}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.story .mat{background:rgba(255,255,255,.08)}
+.story p{max-width:34em;color:#e4e8f5}
+.rec{margin:28px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid rgba(255,255,255,.3)}
+.rec dt,.rec dd{margin:0;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px}
+.rec dt{padding-right:1.6em;color:#bfc8e6;white-space:nowrap}
+
+/* guide */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:10px 0 40px;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--ink);padding-top:14px}
+.steps b{display:block;font:600 20px/1.4 var(--mc);margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
+.qa h3{font-size:18px;margin:18px 0 4px}
+.qa p{margin:0;color:var(--mute);font-size:15px}
+
+/* detail：生成りの地に、糸の色が草木染めのようににじむ */
+#detail.tint{background:radial-gradient(1000px 760px at -10% -6%,color-mix(in srgb,var(--p0) 42%,transparent),transparent 70%),radial-gradient(820px 640px at 110% 8%,color-mix(in srgb,var(--p1) 30%,transparent),transparent 72%),radial-gradient(1200px 620px at 50% 104%,color-mix(in srgb,var(--p2) 20%,transparent),transparent 70%),var(--kin)}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--mute);margin-bottom:10px}
+.det{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,72px);align-items:start}
+.gal{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;box-shadow:0 24px 48px -28px rgba(50,35,20,.55)}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start;display:block}
+.nav{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1c1b19;font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.nav.p{left:10px}.nav.n{right:10px}
+.thumbs{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:2px}
+.thumbs button{flex:none;width:60px;height:60px;padding:0;border:2px solid transparent;border-radius:5px;overflow:hidden;background:none;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding-top:6px}
+.info .no{font:700 14px/1 var(--tw);color:var(--mute);margin:0 0 12px}
+.info h1{font-size:clamp(28px,3.2vw,42px);line-height:1.35}
+.desc{margin:0;font:500 17px/1.95 var(--mc)}
+.yarns{display:flex;align-items:center;gap:10px;margin:22px 0 26px}
+.yarns span{font-size:13px;color:var(--mute);margin-right:4px}
+.ball{flex:none;width:34px;height:34px;border-radius:50%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.13) 0 2px,transparent 2px 5px),radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 48%,color-mix(in srgb,var(--c) 68%,#000) 100%);box-shadow:0 4px 10px -2px rgba(40,25,10,.35)}
+.info .price{font:500 clamp(26px,2.8vw,32px)/1.2 var(--mc);margin:0;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.info .tax{font-size:13px;color:var(--mute);margin:4px 0 0}
+.buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:4px;background:var(--ai);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;margin:20px 0 8px}
+.buy.alt{flex-direction:column;gap:0;line-height:1.3;margin-top:10px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-size:16px}
+.buy.alt small{font-size:12px;font-weight:400;color:var(--mute)}
+.buy[disabled]{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--mute);cursor:not-allowed}
+.small{font-size:13px;color:var(--mute);margin:0}
+.fit{margin-top:28px;border-radius:6px;background:color-mix(in srgb,var(--bg) 70%,transparent);padding:18px 20px}
+.fit h3{font-size:18px;margin:0 0 6px}
+.fit table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+.fit td{padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.fit td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px}
+.fit .btn{width:100%;border-radius:4px}
+.close{margin:clamp(48px,7vw,96px) calc(-1 * max(5vw,16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(5vw,16px,env(safe-area-inset-left,0px)))}
+.close img{display:block;width:100%;height:clamp(240px,42vw,540px);object-fit:cover}
+.close figcaption{max-width:1240px;margin:12px auto 0;padding-inline:max(5vw,16px);font-size:14px;color:var(--mute)}
+.close figcaption b{font:600 17px/1.5 var(--mc);color:var(--ink);margin-right:12px}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);margin-top:clamp(48px,7vw,96px);align-items:start}
+.about h2,.more h2{font-size:clamp(22px,2.4vw,28px);margin:0 0 14px}
+.record{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.record dt,.record dd{margin:0;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 11%,transparent);font-size:15px;line-height:1.65}
+.record dt{padding-right:1.8em;color:var(--mute);white-space:nowrap;font-family:var(--mc)}
+.record .wait{color:var(--mute)}
+.about .tag{box-shadow:0 10px 24px -8px rgba(40,25,10,.3)}
+.notes{margin:26px 0 0;padding:0;font-size:14px;color:var(--mute);list-style:none}
+.notes li{margin-bottom:6px}
+.more{margin-top:clamp(56px,8vw,112px)}
+
+/* overlay: real size */
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:16px max(4vw,16px) 40px}
+.ovbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ovbar h2{font-size:24px;margin:0}
+.cardbox{margin:18px 0;border:2px dashed var(--beni);border-radius:10px;background:color-mix(in srgb,var(--beni) 8%,transparent);display:flex;align-items:center;justify-content:center;color:var(--beni);font-weight:700}
+.slider{width:min(520px,100%);height:44px;accent-color:var(--ai)}
+.real{overflow:auto;border:1px solid var(--line);max-height:78vh}
+.real img{display:block;max-width:none}
+
+/* law */
+.law table{width:100%;max-width:880px;border-collapse:collapse;font-size:15px}
+.law th,.law td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+.law th{width:13em;font-weight:700}
+.blank{color:var(--beni);font-weight:700}
+
+/* footer */
+.foot{background:linear-gradient(180deg,var(--l2),color-mix(in srgb,var(--l2) 50%,#000));color:#fff}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end}
+.foot b{font:600 26px/1.2 var(--mc)}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot nav a{color:#fff;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.foot small{display:block;color:rgba(255,255,255,.78);font-size:13px}
+
+@media (max-width:900px){
+ .intro .wrap,.gift .wrap,.story .wrap,.det,.about{grid-template-columns:minmax(0,1fr)}
+ .strip{grid-template-columns:repeat(6,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+ .strip li{scroll-snap-align:start}
+ .qa{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .hero{height:clamp(380px,62vh,560px)}
+ .hero h1{font-size:clamp(26px,7.4vw,34px)}
+ .top nav a{padding:10px 4px;font-size:14px}
+ .top .wrap{gap:6px}
+ .right{gap:0}
+ .logo b{font-size:min(18px,4.6vw);white-space:nowrap}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;width:100%}
+ .chips::-webkit-scrollbar{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+ .ct b{font-size:15px}
+ .law th{width:auto;display:block;padding-bottom:0;border:0}.law td{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#"><b>Petit Palais Mejiro</b><span>プチ・パレ目白</span></a>
+ <div class="right"><nav><a href="#shop">作品</a><a href="#story">記録</a><a href="#guide">ご購入</a></nav><button class="mode" id="mode" type="button"></button></div>
+</div></header>
+
+<main id="home">
+ <figure class="hero">
+  <img src="img/hero-knit.jpg" alt="赤・ピンク・青緑が混ざった糸で編んだ、セーターの編み地">
+  <h1>四十年、<br>しまわれていた<br>手編みのニット。</h1>
+  <figcaption>No.6001 セーターの編み地（ウール）　<a href="#item-6001">この作品を見る</a></figcaption>
+ </figure>
+
+ <section class="intro band"><div class="wrap">
+  <div>
+   <p class="lead">1980年代、東京・目白のアトリエで、編み手たちが一点ずつ手で編んだ作品です。売られることなく箱の中で保管されてきたものを、ひとつずつ開けて記録をつけ、お届けしています。</p>
+   <div class="acts"><a class="btn" href="#shop">作品を見る</a><a class="btn line" href="#story">記録について</a></div>
+   <div class="facts">
+    <div><b>1980年代</b><span>目白のアトリエで制作</span></div>
+    <div><b>未使用</b><span>箱の中で約40年保管</span></div>
+    <div><b>一点もの</b><span>売れたらおしまい</span></div>
+   </div>
+  </div>
+  <div class="tag"><p class="t1">No.6001&nbsp;&nbsp;RED/GREEN</p><dl><dt>Size</dt><dd>3 to 4</dd><dt>Material</dt><dd>Wool 100%</dd><dt>Knitter</dt><dd>Mrs. K. Yamazaki</dd></dl></div>
+ </div></section>
+
+ <section class="weave band"><div class="wrap">
+  <div class="head"><h2>手で編んだ目</h2><p>近づくと、一目ずつ少しずつ違います。</p></div>
+  <ul class="strip" id="strip"></ul>
+ </div></section>
+
+ <section class="band" id="shop"><div class="wrap">
+  <div class="shophead"><h2>作品</h2><span class="count" id="count"></span></div>
+  <div class="filters">
+   <div class="chips" id="chips" role="group" aria-label="種類"></div>
+   <div class="opts">
+    <div class="seg" id="order" role="group" aria-label="並び"><button type="button" data-o="no" aria-pressed="true">番号順</button><button type="button" data-o="color" aria-pressed="false">色の順</button></div>
+    <label class="chk"><input type="checkbox" id="avail"> 販売中のものだけ</label>
+   </div>
+  </div>
+  <p class="note" id="draftnote" hidden>試作版：写真は2020年の在庫撮影から切り出したもの、価格の多くは仮の値です。</p>
+  <div class="grid" id="grid"><p class="empty">読み込み中…</p></div>
+ </div></section>
+
+ <section class="gift band" id="gift"><div class="wrap">
+  <img src="img/6001-1.jpg" alt="外の光の中、板の上に置いた、こども用のセーターと帽子" loading="lazy">
+  <div>
+   <h2>子ども服は、贈り物に</h2>
+   <p>No.6001のセーターと帽子は、3〜4歳の子のために編まれたセットです。40年、だれにも着られることなく、箱の中で待っていました。</p>
+   <p>最初に袖を通すのは、贈る相手のお子さんやお孫さん。手洗いでていねいに扱えば、その次の子へも受け継いでいけます。</p>
+   <div class="acts"><a class="btn" href="#item-6001">セーターと帽子のセット</a><a class="btn line" href="#shop" data-cat="wear">ウェアをすべて見る</a></div>
+  </div>
+ </div></section>
+
+ <section class="story band" id="story"><div class="wrap">
+  <div class="mat"><img src="img/6001-6-s.jpg" alt="タイプライターで編み手の名前と素材が打たれた、当時の紙のタグ" loading="lazy"></div>
+  <div>
+   <h2>タグには、編んだ人の名前。</h2>
+   <p>アトリエでは、作品ごとに番号・色・サイズ・素材、そして編み手の名前をタイプで打ったタグをつけていました。フランスの毛糸を使ったものもあります。多くの作品は、当時のタグがついたままです。</p>
+   <p>その記録を引き継いで、すべての作品に同じ順で記録をつけています。</p>
+   <dl class="rec">
+    <dt>番号</dt><dd>当時のタグ、または在庫の番号</dd>
+    <dt>年代・制作</dt><dd>1980年代・東京目白のアトリエ</dd>
+    <dt>編み手</dt><dd>タグに名前があるものは、そのまま</dd>
+    <dt>素材・寸法</dt><dd>タグの表記と、平置きで測った寸法</dd>
+    <dt>状態・来歴</dt><dd>保管による変化と、ここまでの経緯</dd>
+   </dl>
+  </div>
+ </div></section>
+
+ <section class="band" id="guide"><div class="wrap">
+  <h2>ご購入について</h2>
+  <ol class="steps">
+   <li><b>作品をえらぶ</b><span>作品ページで写真と記録、寸法をご確認ください。</span></li>
+   <li><b>お支払い</b><span>「購入手続きへ」から決済サービスStripeの画面へ。カード情報は当店には届きません。</span></li>
+   <li><b>お届け</b><span id="g-ship">お支払い確認後に発送します。</span></li>
+  </ol>
+  <div class="qa">
+   <div><h3>送料</h3><p id="g-fee">全国一律です。</p></div>
+   <div lang="en"><h3>Shipping outside Japan</h3><p id="g-intl">We ship worldwide by EMS with tracking and insurance.</p></div>
+   <div><h3>状態について</h3><p>約40年保管してきた未使用品です。保管による小さな毛羽立ちや、においが残っている場合があります。気になる点があれば、追加の写真をお送りします。</p></div>
+   <div><h3>お手入れ</h3><p>ウール・モヘアは30℃以下のぬるま湯と中性洗剤で、やさしく押し洗いしてください。形を整えて平らに干すと伸びません。</p></div>
+   <div><h3>返品・交換</h3><p>一点ものの保管品のため、お客さまのご都合による返品はお受けしていません。届いた作品が説明と大きく違う場合は、到着から7日以内にご連絡ください。</p></div>
+   <div><h3>まとめてのご注文</h3><p>複数の作品をご希望のときは、送料をまとめてご案内しますので、お問い合わせください。</p></div>
+   <div><h3>お問い合わせ</h3><p id="g-contact">お問い合わせ先は準備中です。</p></div>
+  </div>
+ </div></section>
+</main>
+
+<section class="band" id="detail" hidden></section>
+
+<section class="band law" id="law" hidden><div class="wrap">
+ <a class="back" href="#">← トップへ</a>
+ <h2>特定商取引法に基づく表記</h2>
+ <table id="lawtable"></table>
+</div></section>
+
+<section class="band" id="thanks" hidden><div class="wrap">
+ <h2>ご購入ありがとうございました。</h2>
+ <p>Stripeから決済完了のメールが届きます。発送の準備ができしだい、あらためてご連絡します。</p>
+ <p lang="en">Thank you for your order. Stripe will send you a receipt by email, and we will write again with tracking details when the piece ships.</p>
+ <a class="btn line" href="#shop">作品一覧へ戻る</a>
+</div></section>
+
+<div class="ov" id="fit" hidden role="dialog" aria-modal="true" aria-labelledby="fit-h"></div>
+
+<footer class="foot band"><div class="wrap">
+ <div><b>Petit Palais Mejiro</b><small>プチ・パレ目白 — 1980年代、東京・目白の手編み</small></div>
+ <nav><a href="#shop">作品</a><a href="#guide">ご購入について</a><a href="#law">特定商取引法に基づく表記</a><a href="#" id="f-ig" hidden>Instagram</a></nav>
+</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen = n => '¥' + Number(n).toLocaleString('ja-JP');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('pp-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pp-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const CARD_MM = 85.6, CARD_H = 53.98;
+let D = null, cat = store.get('cat', 'all'), avail = store.get('avail', false), order = store.get('order', 'no');
+
+const tagHTML = (t, title) => `<div class="tag" aria-label="${esc(title)}のタグ"><p class="t1">No.${esc(t.no)}&nbsp;&nbsp;${esc(t.color)}</p><dl>`
+  + [['Size', t.size || '確認中'], ['Material', t.material || '確認中'], ['Knitter', t.knitter || '—']]
+    .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('') + '</dl></div>';
+
+/* 作品の記録：全作品で同じ順に並べる。空欄は「確認中」などで埋める */
+function recordHTML(i) {
+  const t = i.tag || {}, wait = s => `<span class="wait">${s}</span>`;
+  const meas = i.fit && i.fit.measures ? i.fit.measures.map(([k, v]) => esc(k) + ' ' + esc(v)).join('<br>') : '';
+  const rows = [
+    ['番号', 'No.' + esc(t.no)],
+    ['年代', '1980年代'],
+    ['制作', '東京・目白のアトリエ'],
+    ['編み手', t.knitter ? esc(t.knitter) : wait('記録なし')],
+    ['色', esc(t.color)],
+    ['素材', t.material ? esc(t.material) : wait('確認中')],
+    ['サイズ', t.size ? esc(t.size) : wait('確認中')],
+    ['寸法', meas || wait('採寸中')],
+    ['状態', i.condition ? esc(i.condition) : '未使用の保管品'],
+    ['来歴', i.provenance ? esc(i.provenance) : '1980年代に制作。売られることなく箱の中で保管され、2020年に在庫として整理・撮影。']
+  ];
+  return `<dl class="record">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+}
+
+/* 糸の色：products.json の palette（#rrggbb のみ使う） */
+const pal = i => { const p = (i.palette || []).filter(c => /^#[0-9a-f]{6}$/i.test(c)); return p.length ? p : ['#d8cfc0']; };
+/* 色の扱い：いちばん鮮やかな糸の色を、その作品の色とする。色の順は 桃→赤→橙→黄→緑→青→紫、最後に生成り・茶・灰 */
+const hcl = h => { const r = parseInt(h.slice(1, 3), 16) / 255, g = parseInt(h.slice(3, 5), 16) / 255, b = parseInt(h.slice(5, 7), 16) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), c = mx - mn;
+  const hu = !c ? 0 : mx === r ? ((g - b) / c + 6) % 6 * 60 : mx === g ? ((b - r) / c + 2) * 60 : ((r - g) / c + 4) * 60;
+  return [hu, c, (mx + mn) / 2]; };
+const vivid = i => pal(i).slice().sort((a, b) => hcl(b)[1] - hcl(a)[1])[0];
+const hueKey = c => { const [h, ch, l] = hcl(c); return ch < .18 ? 1000 - l : (h + 30) % 360; };
+const yarnHTML = i => `<span class="balls" title="糸の色">${pal(i).map(c => `<i class="ball" style="--c:${c}"></i>`).join('')}</span>`;
+
+/* いまの色：日本時間の季節と時刻で、写真の陰・紺の帯・フッターの色を変える。?sky=winter-dusk のように指定して確かめられる */
+const SKY = {
+  winter: {dawn: ['#2b3a67', '#8a90b8', '#f3c9b1'], day: ['#4f88c6', '#a9cdee', '#eef4f8'], dusk: ['#2e3a6e', '#b07aa1', '#f6b48a'], night: ['#0b1430', '#1d2a52', '#3a4670'], land: ['#c9d3dd', '#3b4654']},
+  spring: {dawn: ['#3d4f7a', '#b9a6c8', '#f7d6c4'], day: ['#5e98cf', '#cfe3f2', '#f4f1e6'], dusk: ['#45507e', '#c98fa6', '#f4c49c'], night: ['#101a36', '#24325a', '#444d72'], land: ['#b9c9a6', '#3e5a3a']},
+  summer: {dawn: ['#3f5d8f', '#a9c2dc', '#f5dcc0'], day: ['#3f86c9', '#8fc2ea', '#e6f2f6'], dusk: ['#3b4a80', '#c47f86', '#f2a96b'], night: ['#0c1733', '#1c2d55', '#2f3f66'], land: ['#93ae8c', '#24432c']},
+  autumn: {dawn: ['#3b4877', '#b49ab0', '#f4cfae'], day: ['#5590ca', '#b7d6ee', '#f3efe2'], dusk: ['#3a3f73', '#b8708a', '#f0a35e'], night: ['#0e1631', '#222d52', '#3e4466'], land: ['#c9a86a', '#5a3b24']}
+};
+const TJ = {dawn: '明け方', day: '昼', dusk: '夕方', night: '夜'};
+function sky() {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Tokyo', month: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const m = +parts.month, h = +parts.hour + (+parts.minute) / 60;
+  let se = m <= 2 || m === 12 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn';
+  let ti = h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night';
+  const q = (new URLSearchParams(location.search).get('sky') || '').split('-');
+  if (SKY[q[0]] && TJ[q[1]]) { se = q[0]; ti = q[1]; }
+  const S = SKY[se], r = document.documentElement.style;
+  S[ti].forEach((c, n) => r.setProperty('--s' + (n + 1), c));
+  S.land.forEach((c, n) => r.setProperty('--l' + (n + 1), c));
+}
+sky(); setInterval(sky, 10 * 60 * 1000);
+
+/* 表示モード：白が既定。ヘッダーのボタンでダークに切り替え、この端末に覚える */
+const ICON = {
+  dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
+};
+function setMode(m) {
+  document.documentElement.dataset.mode = m;
+  store.set('mode', m);
+  const b = $('#mode'), next = m === 'dark' ? 'light' : 'dark';
+  b.innerHTML = ICON[next];
+  b.setAttribute('aria-label', next === 'dark' ? 'ダークモードにする' : 'ライトモードにする');
+  b.title = b.getAttribute('aria-label');
+}
+setMode(document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light');
+$('#mode').addEventListener('click', () => setMode(document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark'));
+
+const STRIP = ['4-9-3', '7-1', 'sq007', '4-11-2', '6-7', '4-9-2'];
+function strip() {
+  $('#strip').innerHTML = STRIP.map(id => D.items.find(x => x.id === id)).filter(i => i && i.closeup)
+    .map(i => `<li><a href="#item-${esc(i.id)}"><div class="ph"><img src="img/${esc(i.closeup)}-s.jpg" alt="${esc(i.title)}の編み目" loading="lazy"></div><span><b>No.${esc(i.tag.no.split(' ')[0])}</b>${esc(i.title)}</span></a></li>`).join('');
+}
+
+const cardHTML = i => `<a class="card${i.status === 'sold' ? ' is-sold' : ''}" href="#item-${esc(i.id)}" style="--c0:${vivid(i)}">
+    <div class="ph"><img src="img/${esc(i.images[0])}-s.jpg" alt="${esc(i.title)}" loading="lazy">${i.status === 'sold' ? '<span class="sold">売り切れ</span>' : ''}</div>
+    <div class="ct"><span class="no">No.${esc(i.tag.no.split(' ')[0])}${yarnHTML(i)}</span><b>${esc(i.title)}</b><span class="pr">${yen(i.price)}</span></div></a>`;
+
+function chips() {
+  const dot = id => {
+    const cs = D.items.filter(i => id === 'all' || i.cat === id).map(vivid).sort((a, b) => hueKey(a) - hueKey(b));
+    const pick = cs.filter((c, n) => n % Math.max(1, Math.floor(cs.length / 5)) === 0).slice(0, 6);
+    return pick.length > 1 ? `${id === 'all' ? 'conic' : 'linear'}-gradient(${id === 'all' ? '' : '135deg,'}${pick.join(',')})` : (pick[0] || '#d8cfc0');
+  };
+  const all = [{id: 'all', label: 'すべて'}, ...D.categories];
+  $('#chips').innerHTML = all.map(c => `<button class="chip" type="button" data-c="${esc(c.id)}" aria-pressed="${c.id === cat}"><i style="--g:${dot(c.id)}" aria-hidden="true"></i>${esc(c.label)}</button>`).join('');
+}
+
+function grid() {
+  let list = D.items.filter(i => (cat === 'all' || i.cat === cat) && (!avail || i.status === 'available'));
+  if (order === 'color') list = list.slice().sort((a, b) => hueKey(vivid(a)) - hueKey(vivid(b)));
+  const sh = $('#shop'), at = n => list.length ? vivid(list[Math.max(0, Math.min(list.length - 1, n))]) : '#d8cfc0';
+  [0, Math.floor(list.length / 2), list.length - 1].forEach((n, k) => sh.style.setProperty('--w' + k, at(n)));
+  for (const b of document.querySelectorAll('#order button')) b.setAttribute('aria-pressed', b.dataset.o === order);
+  const open = D.items.filter(i => i.status === 'available').length;
+  $('#count').textContent = `全${D.items.length}点・販売中${open}点`;
+  $('#grid').innerHTML = list.map(cardHTML).join('')
+    || '<p class="empty">この条件の作品は、いまありません。</p>';
+  for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', b.dataset.c === cat);
+}
+
+const link = u => /^https:\/\//.test(u || '');
+function buyHTML(i) {
+  if (i.status === 'sold') return '<button class="buy" type="button" disabled>売り切れました</button>';
+  if (i.status === 'hold') return '<button class="buy" type="button" disabled>お取り置き中</button>';
+  if (!link(i.stripe) && !link(i.stripe_intl)) return '<button class="buy" type="button" disabled>決済リンク準備中</button>';
+  return (link(i.stripe) ? `<a class="buy" href="${esc(i.stripe)}" target="_blank" rel="noopener">購入手続きへ（日本国内へ発送）</a>` : '')
+    + (link(i.stripe_intl) ? `<a class="buy alt" href="${esc(i.stripe_intl)}" target="_blank" rel="noopener" lang="en">Buy — ship outside Japan<small>海外へ発送</small></a>` : '');
+}
+
+function detail(id) {
+  const i = D.items.find(x => x.id === id);
+  if (!i) { location.hash = 'shop'; return; }
+  const s = D.shop, many = i.images.length > 1;
+  const fit = i.fit ? `<div class="fit"><h3>サイズが心配なときは</h3>
+      <table>${i.fit.measures.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+      ${i.fit.from_photo ? '<p class="small" style="margin-bottom:12px">寸法は写真の定規から読んだ目安です。ニットは伸びるので、手を入れると少し広がります。</p>' : ''}
+      <button class="btn" type="button" id="fitbtn">画面に手を重ねて、実寸で比べる</button></div>` : '';
+  const balls = pal(i).map(c => `<i class="ball" style="--c:${c}"></i>`).join('');
+  const rel = [...D.items.filter(x => x.id !== i.id && x.cat === i.cat), ...D.items.filter(x => x.id !== i.id && x.cat !== i.cat)]
+    .sort((a, b) => (a.status === 'available' ? 0 : 1) - (b.status === 'available' ? 0 : 1)).slice(0, 4);
+  $('#detail').innerHTML = `<div class="wrap"><a class="back" href="#shop">← 作品一覧へ</a>
+    <div class="det">
+      <div class="gal">
+        <div class="track" id="track" tabindex="0" aria-label="作品の写真">${i.images.map((m, n) => `<img src="img/${esc(m)}.jpg" alt="${esc(i.title)}（${n + 1}枚目）"${n ? ' loading="lazy"' : ''}>`).join('')}</div>
+        ${many ? '<button class="nav p" type="button" aria-label="前の写真">‹</button><button class="nav n" type="button" aria-label="次の写真">›</button>' : ''}
+        ${many ? `<div class="thumbs">${i.images.map((m, n) => `<button type="button" data-n="${n}" aria-label="${n + 1}枚目" aria-current="${n === 0}"><img src="img/${esc(m)}-s.jpg" alt=""></button>`).join('')}</div>` : ''}
+      </div>
+      <div class="info">
+        <p class="no">No.${esc(i.tag.no)}</p>
+        <h1>${esc(i.title)}</h1>
+        <p class="desc">${esc(i.desc)}</p>
+        <div class="yarns" aria-label="糸の色"><span>糸の色</span>${balls}</div>
+        <p class="price">${yen(i.price)}</p>
+        <p class="tax">税込・送料${yen(s.shipping_fee)}（${esc(s.shipping_note)}）${i.price_draft ? '・価格は仮' : ''}<br>海外へは送料${yen(s.shipping_intl_fee)}（EMS）<span lang="en">／Overseas shipping ${yen(s.shipping_intl_fee)} by ${esc(s.shipping_intl_note_en)}</span></p>
+        ${buyHTML(i)}
+        <p class="small">${esc(s.ship_days)}。決済はStripeの画面で行います。<span lang="en">Payment is handled by Stripe. Import duties, if any, are paid by the buyer.</span></p>
+        ${fit}
+      </div>
+    </div></div>
+    ${i.closeup ? `<figure class="close"><img src="img/${esc(i.closeup)}.jpg" alt="${esc(i.title)}の編み目を近くから" loading="lazy"><figcaption><b>編み目</b>近くで見ると、一目ずつ手の跡が残っています。</figcaption></figure>` : ''}
+    <div class="wrap">
+      <div class="about">
+        <div><h2>作品の記録</h2>${recordHTML(i)}</div>
+        <div><h2>当時のタグ</h2>${tagHTML(i.tag, i.title)}
+          <ul class="notes"><li>1980年代の未使用保管品です。小さな毛羽立ちなど、写真で気になる点があればお問い合わせください。</li><li>画面の色は、実物と少し違って見えることがあります。</li></ul></div>
+      </div>
+      ${rel.length ? `<div class="more"><h2>ほかの作品</h2><div class="grid">${rel.map(cardHTML).join('')}</div></div>` : ''}
+    </div>`;
+  const P = pal(i), det = $('#detail');
+  det.classList.add('tint');
+  ['--p0', '--p1', '--p2'].forEach((k, n) => det.style.setProperty(k, P[Math.min(n, P.length - 1)]));
+  document.title = i.title + '｜Petit Palais Mejiro';
+  const tr = $('#track');
+  const go = n => { n = Math.max(0, Math.min(i.images.length - 1, n)); tr.scrollTo({left: n * tr.clientWidth, behavior: 'smooth'}); };
+  const cur = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+  if (many) {
+    $('.nav.p').onclick = () => go(cur() - 1);
+    $('.nav.n').onclick = () => go(cur() + 1);
+    for (const b of document.querySelectorAll('.thumbs button')) b.onclick = () => go(+b.dataset.n);
+    tr.addEventListener('scroll', () => { const c = cur(); for (const b of document.querySelectorAll('.thumbs button')) b.setAttribute('aria-current', +b.dataset.n === c); }, {passive: true});
+    tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur() + 1); if (e.key === 'ArrowLeft') go(cur() - 1); });
+  }
+  if (i.fit) $('#fitbtn').onclick = () => openFit(i, store.get('ppm', null) ? 2 : 1);
+}
+
+/* 実寸比べ：カードで画面の大きさを合わせ、写真を原寸で表示する */
+function openFit(i, step) {
+  const ov = $('#fit');
+  ov.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const close = () => { ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; $('#fitbtn')?.focus(); };
+  if (step === 1) {
+    const w0 = Math.round((store.get('ppm', null) || 3.78) * CARD_MM);
+    ov.innerHTML = `<div class="ovbar"><h2 id="fit-h">画面の大きさを合わせる</h2><button class="btn line" type="button" id="ovx">閉じる</button></div>
+      <p>クレジットカードやポイントカードなど、ふつうのカード（85.6×54mm）を画面に当てて、点線の枠とぴったり重なるまでスライダーを動かしてください。一度合わせれば、この端末では次回から省けます。</p>
+      <input class="slider" id="ppm" type="range" min="150" max="700" step="1" value="${w0}" aria-label="枠の大きさ">
+      <div class="cardbox" id="cb">カード</div>
+      <button class="btn" type="button" id="ok">この大きさで決定</button>`;
+    const sl = $('#ppm'), cb = $('#cb');
+    const draw = () => { cb.style.width = sl.value + 'px'; cb.style.height = Math.round(sl.value * CARD_H / CARD_MM) + 'px'; };
+    sl.oninput = draw; draw();
+    $('#ok').onclick = () => { store.set('ppm', sl.value / CARD_MM); openFit(i, 2); };
+    $('#ovx').onclick = close;
+  } else {
+    const ppm = store.get('ppm', 3.78);
+    const f = i.fit, w = Math.round(1200 / f.px_per_mm * ppm);
+    ov.innerHTML = `<div class="ovbar"><h2 id="fit-h">実寸で比べる</h2><span class="acts"><button class="btn line" type="button" id="re">画面の大きさを合わせ直す</button><button class="btn line" type="button" id="ovx">閉じる</button></span></div>
+      <p class="small" style="margin-bottom:12px">手のひらを画面に軽く重ねてみてください。写真はほぼ原寸です（撮影の角度で数％ずれます）。ニットは伸びるので、少し小さく見えても手は入ります。スマートフォンより、タブレットやパソコンの画面が向いています。</p>
+      <div class="real"><img src="img/${esc(f.img)}.jpg" alt="${esc(i.title)}を原寸で表示" style="width:${w}px"></div>`;
+    $('#re').onclick = () => openFit(i, 1);
+    $('#ovx').onclick = close;
+  }
+  ov.onkeydown = e => { if (e.key === 'Escape') close(); };
+  $('#ovx').focus();
+}
+
+function law() {
+  const L = D.shop.law, blank = '<span class="blank">未記入</span>', ask = 'ご請求があれば、遅滞なく開示いたします。';
+  const rows = [
+    ['販売業者', L.seller ? esc(L.seller) : blank],
+    ['運営統括責任者', L.manager ? esc(L.manager) : blank],
+    ['所在地', L.address ? esc(L.address) : ask],
+    ['電話番号', L.phone ? esc(L.phone) : ask],
+    ['メールアドレス', L.email ? esc(L.email) : blank],
+    ['販売価格', '各作品ページに表示（税込）'],
+    ['商品代金以外の必要料金', `送料 ${yen(D.shop.shipping_fee)}（${esc(D.shop.shipping_note)}）。海外へは ${yen(D.shop.shipping_intl_fee)}（${esc(D.shop.shipping_intl_note)}）。海外の関税・輸入時の税はお客さまのご負担です`],
+    ['お支払い方法', 'クレジットカードほか（決済サービスStripe）'],
+    ['お支払い時期', 'ご注文時に決済されます'],
+    ['引き渡し時期', esc(D.shop.ship_days)],
+    ['返品・交換', 'お客さまのご都合による返品はお受けしていません。届いた作品が説明と大きく違う場合は、到着から7日以内にご連絡ください。送料は当店が負担します。']
+  ];
+  $('#lawtable').innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+}
+
+function fill() {
+  const s = D.shop;
+  $('#g-ship').textContent = s.ship_days + '。追跡番号をお知らせします。';
+  $('#g-fee').textContent = `${yen(s.shipping_fee)}（${s.shipping_note}）。海外へは ${yen(s.shipping_intl_fee)}（${s.shipping_intl_note}）。関税や輸入時の税は、お受け取りの方のご負担です。`;
+  $('#g-intl').textContent = `We ship worldwide by ${s.shipping_intl_note_en} for a flat ${yen(s.shipping_intl_fee)}. Choose “Buy — ship outside Japan” on the item page. Prices are in Japanese yen; import duties and taxes, if any, are paid by the buyer.`;
+  if (s.contact_email) $('#g-contact').textContent = `${s.contact_email} までメールでどうぞ。`;
+  if (/^https:\/\//.test(s.instagram || '')) { const a = $('#f-ig'); a.href = s.instagram; a.hidden = false; }
+  $('#draftnote').hidden = !D.items.some(i => i.price_draft);
+  $('#avail').checked = avail;
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const v = h.startsWith('item-') ? 'detail' : (h === 'law' || h === 'thanks') ? h : 'home';
+  for (const k of ['home', 'detail', 'law', 'thanks']) $('#' + k).hidden = k !== v;
+  if (v !== 'detail') $('#detail').classList.remove('tint');
+  if (v !== 'detail') document.title = 'Petit Palais Mejiro';
+  if (v === 'detail') { if (D) detail(h.slice(5)); window.scrollTo(0, 0); }
+  else if (v === 'home' && h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+  else window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', e => { const a = e.target.closest('a[data-cat]'); if (a && D) { cat = a.dataset.cat; store.set('cat', cat); grid(); } });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; store.set('cat', cat); grid(); });
+$('#order').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; order = b.dataset.o; store.set('order', order); grid(); });
+$('#avail').addEventListener('change', e => { avail = e.target.checked; store.set('avail', avail); grid(); });
+window.addEventListener('hashchange', route);
+
+fetch('products.json').then(r => r.json()).then(d => {
+  D = d;
+  if (!D.categories.some(c => c.id === cat)) cat = 'all';
+  chips(); fill(); grid(); strip(); law(); route();
+}).catch(() => { $('#grid').innerHTML = '<p class="empty">作品の一覧を読み込めませんでした。時間をおいて開き直してください。</p>'; route(); });
+}
+</script>
+</body>
+</html>

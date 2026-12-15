@@ -1,0 +1,553 @@
+{
+ "shop": {
+  "name": "Petit Palais Mejiro",
+  "name_ja": "プチ・パレ目白",
+  "shipping_fee": 600,
+  "shipping_note": "全国一律・追跡つき（ゆうパケット等）",
+  "shipping_intl_fee": 4000,
+  "shipping_intl_note": "EMS・追跡と補償つき",
+  "shipping_intl_note_en": "EMS with tracking and insurance",
+  "ship_days": "お支払い確認後、3〜5日以内に発送",
+  "contact_email": "",
+  "instagram": "",
+  "law": {
+   "seller": "",
+   "manager": "",
+   "address": "",
+   "phone": "",
+   "email": ""
+  }
+ },
+ "categories": [
+  {
+   "id": "wear",
+   "label": "ウェア"
+  },
+  {
+   "id": "hat",
+   "label": "帽子・ベレー"
+  },
+  {
+   "id": "glove",
+   "label": "手袋"
+  },
+  {
+   "id": "bag",
+   "label": "バッグ・あみぐるみ"
+  }
+ ],
+ "items": [
+  {
+   "id": "6001",
+   "cat": "wear",
+   "status": "available",
+   "title": "セーターと帽子のセット（3〜4歳）",
+   "price": 30000,
+   "price_draft": false,
+   "tag": {
+    "no": "6001 / 4005",
+    "color": "RED/GREEN",
+    "size": "3 to 4",
+    "material": "Wool 100%（セーター）／Wool & Mohair, France（帽子）",
+    "knitter": "Mrs. K. Yamazaki（セーター）／Mrs. H. Murai（帽子）"
+   },
+   "desc": "赤・ピンク・青緑が細かく混ざった糸で編んだ、こども用のセーターと帽子のセット。袖口と裾は濃い赤のゴム編みです。セーターと帽子はそれぞれ別の編み手によるもので、タイプ打ちのタグが2枚ついています。",
+   "images": [
+    "6001-1",
+    "6001-2",
+    "6001-3",
+    "6001-4",
+    "6001-5",
+    "6001-6"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#e9a0ae",
+    "#5a9a98",
+    "#b51a35"
+   ],
+   "palette_fixed": true,
+   "closeup": "6001-2"
+  },
+  {
+   "id": "sq007",
+   "cat": "glove",
+   "status": "available",
+   "title": "5本指の手編み手袋（濃茶）",
+   "price": 7000,
+   "price_draft": false,
+   "tag": {
+    "no": "SQ-007",
+    "color": "濃茶",
+    "size": "手首〜指先 約20cm",
+    "material": "ウール（フランスの毛糸）",
+    "knitter": ""
+   },
+   "desc": "編み模様が指先まで続く、5本指の手袋。手首はゴム編みでしっかりとまります。",
+   "images": [
+    "sq007-1",
+    "sq007-2",
+    "sq007-3",
+    "sq007-4"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "fit": {
+    "img": "sq007-3",
+    "px_per_mm": 4.37,
+    "from_photo": true,
+    "measures": [
+     [
+      "全長（指先〜手首のゴム編みの端）",
+      "約22.5cm"
+     ],
+     [
+      "手のひら幅（平置き・伸ばさない状態）",
+      "約7cm"
+     ],
+     [
+      "手首〜指先（当時のカタログより）",
+      "約20cm"
+     ]
+    ]
+   },
+   "palette": [
+    "#a08f88",
+    "#5b4842"
+   ],
+   "palette_fixed": true,
+   "closeup": "sq007-2"
+  },
+  {
+   "id": "2-7-4",
+   "cat": "wear",
+   "status": "available",
+   "title": "裾ボーダーのベスト（赤）",
+   "price": 9800,
+   "price_draft": true,
+   "tag": {
+    "no": "2-7-4",
+    "color": "赤",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "赤地の裾に青緑・オレンジ・紫のボーダーを入れた、前あきのベスト。木のボタンが3つ。",
+   "images": [
+    "2-7-4-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#e08a2c",
+    "#b8261b",
+    "#1f6b66"
+   ],
+   "palette_fixed": true
+  },
+  {
+   "id": "4-9-3",
+   "cat": "wear",
+   "status": "available",
+   "title": "三角模様のベスト",
+   "price": 12000,
+   "price_draft": true,
+   "tag": {
+    "no": "4-9-3",
+    "color": "緑・黄・オレンジ・赤",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "緑・黄・オレンジ・赤の小さな三角模様をびっしり編み込んだ、Vネックのベスト。衿ぐりは紺。",
+   "images": [
+    "4-9-3-1",
+    "4-9-3-2"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#dca326",
+    "#b92718",
+    "#205a40"
+   ],
+   "closeup": "4-9-3-2"
+  },
+  {
+   "id": "4-9-2",
+   "cat": "wear",
+   "status": "available",
+   "title": "ピンクのボーダーベスト",
+   "price": 9800,
+   "price_draft": true,
+   "tag": {
+    "no": "4-9-2",
+    "color": "ピンク",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "やわらかなピンクに、裾だけ紫・黄・水色のボーダー。木のボタンの前あきベストです。",
+   "images": [
+    "4-9-2-1",
+    "4-9-2-2"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#ef9a98",
+    "#8fd0d8",
+    "#7d3584"
+   ],
+   "palette_fixed": true,
+   "closeup": "4-9-2-2"
+  },
+  {
+   "id": "4-10-2",
+   "cat": "wear",
+   "status": "available",
+   "title": "透かし模様のカーディガン（生成り）",
+   "price": 12000,
+   "price_draft": true,
+   "tag": {
+    "no": "4-10-2",
+    "color": "生成り",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "生成りの糸で、裾と袖口に透かし模様を入れたカーディガン。",
+   "images": [
+    "4-10-2-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#f3e7c9",
+    "#d8c095"
+   ],
+   "palette_fixed": true
+  },
+  {
+   "id": "4-11-2",
+   "cat": "wear",
+   "status": "available",
+   "title": "細ボーダーのセーター",
+   "price": 12000,
+   "price_draft": true,
+   "tag": {
+    "no": "4-11-2",
+    "color": "グレー・ピンク・紫",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "グレーの杢糸に、ピンク・紫・緑の細いボーダーを重ねたセーター。",
+   "images": [
+    "4-11-2-1",
+    "4-11-2-2"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#a89d97",
+    "#c8457f",
+    "#5b3c78"
+   ],
+   "palette_fixed": true,
+   "closeup": "4-11-2-2"
+  },
+  {
+   "id": "3-5-3",
+   "cat": "hat",
+   "status": "available",
+   "title": "ぼんぼり付きのつば帽子",
+   "price": 5500,
+   "price_draft": true,
+   "tag": {
+    "no": "3-5-3",
+    "color": "黒・赤・黄・緑",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "黒地に赤・黄・緑の模様を編み込み、緑のつばと大きなぼんぼりをつけた帽子。",
+   "images": [
+    "3-5-3-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#e17924",
+    "#d12f20",
+    "#1f785b"
+   ]
+  },
+  {
+   "id": "3-5-6",
+   "cat": "hat",
+   "status": "available",
+   "title": "ふたつぼんぼりの帽子",
+   "price": 5500,
+   "price_draft": true,
+   "tag": {
+    "no": "3-5-6",
+    "color": "オレンジ・緑・水色・ピンク",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "オレンジ・緑・水色の玉模様に、ピンクのふち。てっぺんにぼんぼりがふたつ揺れます。",
+   "images": [
+    "3-5-6-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#f16029",
+    "#78260e",
+    "#2a532c"
+   ]
+  },
+  {
+   "id": "2-9-14",
+   "cat": "hat",
+   "status": "available",
+   "title": "チェック帯の帽子（赤）",
+   "price": 5500,
+   "price_draft": true,
+   "tag": {
+    "no": "2-9-14",
+    "color": "赤・紺・白",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "赤い帽子に、紺と白のチェックの帯。つばはくるりと上向きです。",
+   "images": [
+    "2-9-14-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#d4885e",
+    "#c81907",
+    "#5c292f"
+   ]
+  },
+  {
+   "id": "7-1",
+   "cat": "hat",
+   "status": "available",
+   "title": "風車模様のベレー",
+   "price": 5000,
+   "price_draft": true,
+   "tag": {
+    "no": "7-1",
+    "color": "水色・ピンク・生成り",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "水色・ピンク・生成りの模様が、風車のように放射状に広がるベレー。",
+   "images": [
+    "7-1-1",
+    "7-1-2"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#c64965",
+    "#7c2d49",
+    "#1d4c88"
+   ],
+   "closeup": "7-1-2"
+  },
+  {
+   "id": "2-4-4",
+   "cat": "hat",
+   "status": "available",
+   "title": "ぼんぼり付きのベレー（ワイン）",
+   "price": 4800,
+   "price_draft": true,
+   "tag": {
+    "no": "2-4-4",
+    "color": "ワイン・ピンク",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "ワイン色の杢糸で編んだベレーに、ピンクのぼんぼり。",
+   "images": [
+    "2-4-4-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#e06f97",
+    "#6b1f35"
+   ],
+   "palette_fixed": true
+  },
+  {
+   "id": "3-11-1",
+   "cat": "glove",
+   "status": "available",
+   "title": "矢羽根模様の手袋（緑×紺）",
+   "price": 7000,
+   "price_draft": true,
+   "tag": {
+    "no": "3-11-1",
+    "color": "緑・紺",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "甲側は紺地に緑の矢羽根模様、手のひら側は紺の無地。",
+   "images": [
+    "3-11-1-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#2f8f6a",
+    "#1c2a52"
+   ],
+   "palette_fixed": true
+  },
+  {
+   "id": "3-10-1",
+   "cat": "glove",
+   "status": "available",
+   "title": "透かし模様の手袋（ローズ）",
+   "price": 7000,
+   "price_draft": true,
+   "tag": {
+    "no": "3-10-1",
+    "color": "ローズ",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "くすんだローズ色の糸で、指先まで透かし模様を編んだ手袋。当時の手書きタグつき。",
+   "images": [
+    "3-10-1-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#d27a6e",
+    "#8a2a22"
+   ],
+   "palette_fixed": true
+  },
+  {
+   "id": "3-5-2",
+   "cat": "bag",
+   "status": "available",
+   "title": "ふくろうのポシェット",
+   "price": 6500,
+   "price_draft": true,
+   "tag": {
+    "no": "3-5-2",
+    "color": "オレンジ・緑・水色",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "大きなめがねのふくろうを、あみぐるみにしたポシェット。オレンジの肩ひもつき。",
+   "images": [
+    "3-5-2-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#e5d5bc",
+    "#fe591a",
+    "#982408"
+   ]
+  },
+  {
+   "id": "3-5-1",
+   "cat": "bag",
+   "status": "available",
+   "title": "おさげの女の子のポシェット",
+   "price": 6500,
+   "price_draft": true,
+   "tag": {
+    "no": "3-5-1",
+    "color": "赤・茶・生成り",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "三つ編みのおさげにヘアバンドの女の子。赤い服はふっくらとした立体編みです。",
+   "images": [
+    "3-5-1-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#cba370",
+    "#c2160b",
+    "#3c1a0a"
+   ]
+  },
+  {
+   "id": "6-7",
+   "cat": "bag",
+   "status": "available",
+   "title": "わんちゃんのポシェット（ピンク）",
+   "price": 6500,
+   "price_draft": true,
+   "tag": {
+    "no": "6-7",
+    "color": "ピンク",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "ループ編みでもこもこにした、ピンクの犬の顔。水色の目に赤いリボン。",
+   "images": [
+    "6-7-1",
+    "6-7-2"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#f4b8c6",
+    "#e47a96",
+    "#7fc6d8"
+   ],
+   "palette_fixed": true,
+   "closeup": "6-7-2"
+  },
+  {
+   "id": "2-7-1",
+   "cat": "bag",
+   "status": "available",
+   "title": "ぼんぼりの巾着バッグ",
+   "price": 4800,
+   "price_draft": true,
+   "tag": {
+    "no": "2-7-1",
+    "color": "赤・青緑・オレンジ",
+    "size": "",
+    "material": "",
+    "knitter": ""
+   },
+   "desc": "赤地に青緑・オレンジ・紫のボーダー。底にぼんぼりが4つ。",
+   "images": [
+    "2-7-1-1"
+   ],
+   "stripe": "",
+   "stripe_intl": "",
+   "palette": [
+    "#a53818",
+    "#59081b",
+    "#0c3b3b"
+   ]
+  }
+ ]
+}
