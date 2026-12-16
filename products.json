@@ -10,6 +10,14 @@
   "ship_days": "お支払い確認後、3〜5日以内に発送",
   "contact_email": "",
   "instagram": "",
+  "inquiry": {
+   "form": "https://docs.google.com/forms/d/e/1FAIpQLScnz9GMe4gPEQEW0_waGqec7-7V_lE2I2QYI8iqZ9yfwp6TqA/formResponse",
+   "name": "entry.1646799045",
+   "email": "entry.903440557",
+   "item": "entry.206047025",
+   "topic": "entry.350252817",
+   "message": "entry.1289877520"
+  },
   "law": {
    "seller": "",
    "manager": "",
@@ -36,10 +44,39 @@
    "label": "バッグ・あみぐるみ"
   }
  ],
+ "knits": [
+  {
+   "id": "colorwork",
+   "label": "配色模様"
+  },
+  {
+   "id": "border",
+   "label": "ボーダー"
+  },
+  {
+   "id": "lace",
+   "label": "透かし模様"
+  },
+  {
+   "id": "cable",
+   "label": "縄編み"
+  },
+  {
+   "id": "bobble",
+   "label": "玉編み・ループ"
+  },
+  {
+   "id": "heather",
+   "label": "杢糸"
+  }
+ ],
  "items": [
   {
    "id": "6001",
    "cat": "wear",
+   "knit": [
+    "heather"
+   ],
    "status": "available",
    "title": "セーターと帽子のセット（3〜4歳）",
    "price": 30000,
@@ -73,6 +110,9 @@
   {
    "id": "sq007",
    "cat": "glove",
+   "knit": [
+    "cable"
+   ],
    "status": "available",
    "title": "5本指の手編み手袋（濃茶）",
    "price": 7000,
@@ -122,6 +162,9 @@
   {
    "id": "2-7-4",
    "cat": "wear",
+   "knit": [
+    "border"
+   ],
    "status": "available",
    "title": "裾ボーダーのベスト（赤）",
    "price": 9800,
@@ -149,6 +192,9 @@
   {
    "id": "4-9-3",
    "cat": "wear",
+   "knit": [
+    "colorwork"
+   ],
    "status": "available",
    "title": "三角模様のベスト",
    "price": 12000,
@@ -177,6 +223,9 @@
   {
    "id": "4-9-2",
    "cat": "wear",
+   "knit": [
+    "border"
+   ],
    "status": "available",
    "title": "ピンクのボーダーベスト",
    "price": 9800,
@@ -206,6 +255,9 @@
   {
    "id": "4-10-2",
    "cat": "wear",
+   "knit": [
+    "lace"
+   ],
    "status": "available",
    "title": "透かし模様のカーディガン（生成り）",
    "price": 12000,
@@ -232,6 +284,10 @@
   {
    "id": "4-11-2",
    "cat": "wear",
+   "knit": [
+    "border",
+    "heather"
+   ],
    "status": "available",
    "title": "細ボーダーのセーター",
    "price": 12000,
@@ -261,6 +317,9 @@
   {
    "id": "3-5-3",
    "cat": "hat",
+   "knit": [
+    "colorwork"
+   ],
    "status": "available",
    "title": "ぼんぼり付きのつば帽子",
    "price": 5500,
@@ -287,6 +346,9 @@
   {
    "id": "3-5-6",
    "cat": "hat",
+   "knit": [
+    "bobble"
+   ],
    "status": "available",
    "title": "ふたつぼんぼりの帽子",
    "price": 5500,
@@ -313,6 +375,9 @@
   {
    "id": "2-9-14",
    "cat": "hat",
+   "knit": [
+    "colorwork"
+   ],
    "status": "available",
    "title": "チェック帯の帽子（赤）",
    "price": 5500,
@@ -339,6 +404,9 @@
   {
    "id": "7-1",
    "cat": "hat",
+   "knit": [
+    "colorwork"
+   ],
    "status": "available",
    "title": "風車模様のベレー",
    "price": 5000,
@@ -367,6 +435,9 @@
   {
    "id": "2-4-4",
    "cat": "hat",
+   "knit": [
+    "heather"
+   ],
    "status": "available",
    "title": "ぼんぼり付きのベレー（ワイン）",
    "price": 4800,
@@ -393,6 +464,9 @@
   {
    "id": "3-11-1",
    "cat": "glove",
+   "knit": [
+    "colorwork"
+   ],
    "status": "available",
    "title": "矢羽根模様の手袋（緑×紺）",
    "price": 7000,
@@ -419,6 +493,9 @@
   {
    "id": "3-10-1",
    "cat": "glove",
+   "knit": [
+    "lace"
+   ],
    "status": "available",
    "title": "透かし模様の手袋（ローズ）",
    "price": 7000,
@@ -445,6 +522,9 @@
   {
    "id": "3-5-2",
    "cat": "bag",
+   "knit": [
+    "bobble"
+   ],
    "status": "available",
    "title": "ふくろうのポシェット",
    "price": 6500,
@@ -471,6 +551,9 @@
   {
    "id": "3-5-1",
    "cat": "bag",
+   "knit": [
+    "bobble"
+   ],
    "status": "available",
    "title": "おさげの女の子のポシェット",
    "price": 6500,
@@ -497,6 +580,9 @@
   {
    "id": "6-7",
    "cat": "bag",
+   "knit": [
+    "bobble"
+   ],
    "status": "available",
    "title": "わんちゃんのポシェット（ピンク）",
    "price": 6500,
@@ -526,6 +612,9 @@
   {
    "id": "2-7-1",
    "cat": "bag",
+   "knit": [
+    "border"
+   ],
    "status": "available",
    "title": "ぼんぼりの巾着バッグ",
    "price": 4800,
