@@ -243,18 +243,9 @@ button{font:inherit;color:inherit}
 .law th{width:13em;font-weight:700}
 .blank{color:var(--beni);font-weight:700}
 
-/* 編み地のアートワーク：糸の道を線だけで。左右の端はかすれるように消す。色は線にしか使わない */
-.art{display:block;width:100%;color:var(--ink);pointer-events:none}
-.knit{--m:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
-.weave .art{height:clamp(84px,9vw,128px);margin-top:clamp(30px,4vw,52px)}
-.swatch{height:clamp(130px,14vw,200px);margin-top:clamp(48px,7vw,96px)}
-.swatch+.about{margin-top:clamp(28px,4vw,52px)}
-.plate{height:104px;max-width:440px;margin:0 0 28px}
-
 /* footer */
-.foot{position:relative;overflow:hidden;background:var(--l2);color:#fff}
-.foot>.art{position:absolute;inset:0;height:100%;color:#fff;-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 72%);mask-image:linear-gradient(90deg,transparent 18%,#000 72%)}
-.foot .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end}
+.foot{background:var(--l2);color:#fff}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end}
 .foot b{font:500 28px/1.2 var(--rm);letter-spacing:.02em}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 .foot nav a{color:#fff;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
@@ -319,7 +310,6 @@ button{font:inherit;color:inherit}
  <section class="weave band"><div class="wrap">
   <div class="head"><h2>手で編んだ目</h2><p>近づくと、一目ずつ少しずつ違います。</p></div>
   <ul class="strip" id="strip"></ul>
-  <canvas class="art knit" id="art-home" aria-hidden="true"></canvas>
  </div></section>
 
  <section class="band" id="shop"><div class="wrap">
@@ -388,7 +378,6 @@ button{font:inherit;color:inherit}
 </div></section>
 
 <section class="band" id="thanks" hidden><div class="wrap">
- <canvas class="art knit plate" id="art-thanks" aria-hidden="true"></canvas>
  <h2>ご購入ありがとうございました。</h2>
  <p>Stripeから決済完了のメールが届きます。発送の準備ができしだい、あらためてご連絡します。</p>
  <p lang="en">Thank you for your order. Stripe will send you a receipt by email, and we will write again with tracking details when the piece ships.</p>
@@ -411,7 +400,6 @@ button{font:inherit;color:inherit}
   <button class="btn" type="submit" id="c-send">送信する</button>
  </form>
  <div id="c-done" tabindex="-1" hidden>
-  <canvas class="art knit plate" id="art-sent" aria-hidden="true"></canvas>
   <p class="lead2">送信しました。ありがとうございます。<br>お返事は、入力いただいたメールアドレスへお送りします。<br><span lang="en">Thank you. We will reply to the email address you entered.</span></p>
   <a class="btn line" href="#shop">作品一覧へ</a>
  </div>
@@ -419,7 +407,7 @@ button{font:inherit;color:inherit}
 
 <div class="ov" id="fit" hidden role="dialog" aria-modal="true" aria-labelledby="fit-h"></div>
 
-<footer class="foot band"><canvas class="art" id="art-foot" aria-hidden="true"></canvas><div class="wrap">
+<footer class="foot band"><div class="wrap">
  <div><b>Petit Palais Mejiro</b><small>プチ・パレ目白 — 1980年代、東京・目白の手編み</small></div>
  <nav><a href="#shop">作品</a><a href="#guide">ご購入について</a><a href="#contact">お問い合わせ</a><a href="#law">特定商取引法に基づく表記</a><a href="#" id="f-ig" hidden>Instagram</a></nav>
 </div></footer>
@@ -506,128 +494,6 @@ function sky() {
 }
 sky(); setInterval(sky, 10 * 60 * 1000);
 
-/* 編み地のアートワーク（Processing のような生成アート）
-   一段ぶんの糸の道（ループの連なり）を線で描き、段を重ねて編み地にする。段はフラクタルなノイズ（fBm）で布のように波打ち、
-   ループの大きさも一目ずつ少しずつ揺れる（手編みのむら）。見えたところで、往復編みのように一段ずつ編み上がる。
-   作品ページでは、作品番号から模様が決まり（いつ見ても同じ）、糸の色と編み方を写す */
-const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const hashS = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; };
-const h2 = (a, b, s) => { let h = Math.imul(a, 374761393) + Math.imul(b, 668265263) + s | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
-function perlin(seed) {
-  const r = rng(seed), p = new Uint8Array(512), gx = new Float32Array(256), gy = new Float32Array(256), q = [...Array(256).keys()];
-  for (let n = 255; n > 0; n--) { const j = Math.floor(r() * (n + 1)); [q[n], q[j]] = [q[j], q[n]]; }
-  for (let n = 0; n < 512; n++) p[n] = q[n & 255];
-  for (let n = 0; n < 256; n++) { const t = r() * 6.2831853; gx[n] = Math.cos(t); gy[n] = Math.sin(t); }
-  const F = t => t * t * t * (t * (t * 6 - 15) + 10);
-  return (x, y) => {
-    const X = Math.floor(x), Y = Math.floor(y), fx = x - X, fy = y - Y, xi = X & 255, yi = Y & 255;
-    const g = (i, j, dx, dy) => { const k = p[p[xi + i] + yi + j]; return gx[k] * dx + gy[k] * dy; };
-    const u = F(fx), v = F(fy), a = g(0, 0, fx, fy), b = g(1, 0, fx - 1, fy), ab = a + u * (b - a);
-    return ab + v * (g(0, 1, fx, fy - 1) + u * (g(1, 1, fx - 1, fy - 1) - g(0, 1, fx, fy - 1)) - ab);
-  };
-}
-const fbm = (N, x, y, o) => { let s = 0, a = 1, m = 0; for (let k = 0, f = 1; k < o; k++, f *= 2, a *= .5) { s += a * N(x * f, y * f); m += a; } return s / m; };
-/* 生成りのような淡い糸は白い地で消えるので、墨を混ぜて沈める（ダークでは暗い糸に生成りを混ぜる） */
-const mix = (c, d, t) => '#' + [1, 3, 5].map(k => Math.round(parseInt(c.slice(k, k + 2), 16) * (1 - t) + parseInt(d.slice(k, k + 2), 16) * t).toString(16).padStart(2, '0')).join('');
-const legible = (c, dark) => { const l = hcl(c)[2]; return !dark && l > .79 ? mix(c, '#4a4136', .42) : dark && l < .26 ? mix(c, '#e8e1d4', .4) : c; };
-
-/* 一目ごとの色。-1＝透かしの穴、-2＝裏目（縄編みの両わきの溝） */
-function stitchColor(o, s, r, R, n) {
-  if (o.cable && (s % 16 === 0 || s % 16 > 8)) return -2;   /* 縄は8目、まわりは裏目 */
-  if (o.lace && r % 2 === 0 && ((s + r) % 12 === 0 || (s - r + 1200) % 12 === 0)) return -1;
-  if (o.motif && n > 1) { const q = r % 7; return q < 5 && Math.abs(s % 10 - 5) < 5 - q ? 1 + Math.floor(r / 7) % (n - 1) : 0; }
-  if (o.stripe && n > 1) return r < R * .46 && Math.floor(r / 2) % 2 ? 1 + Math.floor(r / 4) % (n - 1) : 0;
-  if (o.heather && n > 1) return h2(s, r, o.seed) < .5 ? 0 : 1 + Math.floor(h2(r, s, o.seed ^ 77) * (n - 1));
-  return n > 1 && !o.bobble ? r % n : 0;
-}
-/* メリヤス編みの目（V）を並べた編み地。布全体をフラクタルなノイズ（fBm）で波打たせ、目は波に沿って傾く。大きさと角度は一目ずつ少しずつ違う */
-function stitches(o, w, h, t) {
-  const N = o.N || (o.N = perlin(o.seed)), sw = o.sw, rh = o.rh, R = Math.max(1, Math.floor((h - 1.6 * rh) / rh) + 1), S = Math.ceil(w / sw) + 2;
-  const n = (o.colors || [0]).length, M = R * S, G = {R, S, x: new Float32Array(M), y: new Float32Array(M), a: new Float32Array(M), k: new Float32Array(M), c: new Int8Array(M), bob: new Uint8Array(M)};
-  for (let r = 0; r < R; r++) for (let s = 0; s < S; s++) {
-    const i = r * S + s; let x = (s - .5) * sw, y = h - .8 * rh - r * rh, tilt = 0;
-    if (o.cable) { const m = s % 16, ph = r % 10 / 10; if (m >= 1 && m <= 8 && ph < .3) { const side = m <= 4 ? 1 : -1, e = ph / .3; x += side * 4 * sw * e * e * (3 - 2 * e); tilt = side * .45; } }
-    const X = x / o.sc, Y = y / o.sc, fy = xx => o.amp * fbm(N, xx + t * .02, Y + 4 + t * .007, o.oct), dy = fy(X);
-    G.x[i] = x + o.amp * .45 * fbm(N, X + 11 + t * .011, Y + t * .006, o.oct);
-    G.y[i] = y + dy;
-    const sl = (fy(X + sw / o.sc) - dy) / sw; /* 波の傾き：目はそれに沿って傾き、折れ目では縮んで布に奥行きが出る */
-    G.a[i] = Math.atan(sl) + (h2(s, r, o.seed) - .5) * .12 + tilt;
-    G.k[i] = (1 + .13 * N(s * .23 + 5.5, r * .29 + 1.7) + (h2(r, s, o.seed ^ 9) - .5) * .08) * (1 - .32 * Math.min(1, Math.abs(sl) * 2.2));
-    G.c[i] = stitchColor(o, s, r, R, n);
-    G.bob[i] = o.bobble && r % 6 === 3 && s % 8 === (Math.floor(r / 6) % 2) * 4 + 2 ? 1 : 0;
-  }
-  return G;
-}
-const ell = (c, x, y, rx, ry, rot, a0 = 0, a1 = 6.2831853) => { const ca = Math.cos(a0), sa = Math.sin(a0); c.moveTo(x + rx * ca * Math.cos(rot) - ry * sa * Math.sin(rot), y + rx * ca * Math.sin(rot) + ry * sa * Math.cos(rot)); c.ellipse(x, y, rx, ry, rot, a0, a1); };
-const ARTS = new Map(), still = matchMedia('(prefers-reduced-motion: reduce)');
-function drawArt(cv) {
-  const o = ARTS.get(cv); if (!o) return;
-  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(w * dpr), H = Math.round(h * dpr);
-  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; o.G = null; }
-  if (!o.G || o.live) o.G = stitches(o, w, h, o.t || 0);
-  const G = o.G, c = cv.getContext('2d'), dark = document.documentElement.dataset.mode === 'dark';
-  const C = o.colors ? o.colors.map(x => legible(x, dark)) : [getComputedStyle(cv).color], n = C.length, sw = o.sw, rh = o.rh;
-  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
-  c.lineWidth = o.lw || 1; c.lineJoin = c.lineCap = 'round'; c.globalAlpha = dark ? Math.min(1, o.alpha * 1.1) : o.alpha;
-  /* 往復編み：段ごとに向きを変えて一目ずつ（奇数段は右から） */
-  const D = (o.p ?? 1) * G.R * G.S, done = i => { const r = Math.floor(i / G.S), s = i % G.S; return r * G.S + (r % 2 ? G.S - 1 - s : s) < D; };
-  for (let ci = -2; ci < n; ci++) {
-    c.strokeStyle = C[Math.max(0, ci)]; c.beginPath();
-    for (let i = 0; i < G.c.length; i++) {
-      if (G.c[i] !== ci || !done(i)) continue;
-      const x = G.x[i], y = G.y[i], a = G.a[i], k = G.k[i], ca = Math.cos(a), sa = Math.sin(a);
-      if (ci === -1) { ell(c, x, y - rh * .05, sw * .24 * k, rh * .3 * k, a); continue; }          /* 透かし：糸をかけた小さな穴 */
-      if (ci === -2) { ell(c, x, y, sw * .34 * k, rh * .2 * k, a, Math.PI, 6.2831853); continue; } /* 裏目：横に寝た小さな山 */
-      if (G.bob[i]) continue;
-      for (const sg of [-1, 1]) {                                                                   /* 表目：2本の足で V */
-        const ox = sg * sw * .2, oy = -rh * .1;
-        ell(c, x + ox * ca - oy * sa, y + ox * sa + oy * ca, rh * .68 * k, sw * .16 * k, a - sg * 1.08);
-      }
-    }
-    c.stroke();
-  }
-  /* 玉編み：糸を巻いた玉。色は地の色以外を順に */
-  if (o.bobble) for (let ci = n > 1 ? 1 : 0; ci < n; ci++) {
-    c.strokeStyle = C[ci]; c.beginPath();
-    for (let i = 0, m = 0; i < G.bob.length; i++) {
-      if (!G.bob[i]) continue;
-      if ((n > 1 ? 1 + m++ % (n - 1) : 0) !== ci || !done(i)) continue;
-      const x = G.x[i], y = G.y[i] - rh * .15, k = G.k[i];
-      for (let t = 0; t <= 15.8; t += .26) { const q = (.9 + t * .3) * k; t ? c.lineTo(x + q * Math.cos(t), y + q * Math.sin(t) * .86) : c.moveTo(x + q, y); }
-    }
-    c.stroke();
-  }
-}
-const RO = new ResizeObserver(es => { for (const e of es) drawArt(e.target); });
-/* 見えたら一段ずつ編み上がる（動きを減らす設定なら、はじめから編み上がった姿） */
-const knitIn = cv => { const o = ARTS.get(cv), t0 = performance.now(), dur = o.dur || 2800;
-  const f = now => { if (!cv.isConnected || ARTS.get(cv) !== o) return; const x = Math.min(1, (now - t0) / dur); o.p = x * x * (3 - 2 * x); drawArt(cv); if (x < 1) requestAnimationFrame(f); };
-  requestAnimationFrame(f); };
-const IO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { IO.unobserve(e.target); knitIn(e.target); } }, {threshold: .4});
-/* フッター：編み地が風を受けたように、ゆっくり波打ち続ける（見えているあいだだけ） */
-const live = cv => { const o = ARTS.get(cv); if (o.raf || !o.on || still.matches) return; let last = 0;
-  const f = now => { if (!o.on || !cv.isConnected) { o.raf = 0; return; } if (now - last > 48) { o.t = now / 1000; drawArt(cv); last = now; } o.raf = requestAnimationFrame(f); };
-  o.raf = requestAnimationFrame(f); };
-const LV = new IntersectionObserver(es => { for (const e of es) { const o = ARTS.get(e.target); if (o) { o.on = e.isIntersecting; live(e.target); } } });
-function art(cv, o) {
-  if (!cv) return;
-  o.p = o.knitIn && !still.matches ? 0 : 1; o.t = o.live ? performance.now() / 1000 : 0;
-  ARTS.set(cv, o); RO.observe(cv);
-  if (o.knitIn && !still.matches) IO.observe(cv);
-  if (o.live) LV.observe(cv);
-}
-function redrawArt() { for (const cv of [...ARTS.keys()]) if (cv.isConnected) drawArt(cv); else { ARTS.delete(cv); RO.unobserve(cv); IO.unobserve(cv); LV.unobserve(cv); } }
-const KNIT = {sw: 10, rh: 8, amp: 26, sc: 270, oct: 4};
-const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Tokyo'}).format(new Date());
-const itemArt = i => { const ks = new Set(i.knit || []);
-  return {...KNIT, seed: hashS(i.id), colors: pal(i), alpha: .8, knitIn: true,
-    stripe: ks.has('border'), motif: ks.has('colorwork'), lace: ks.has('lace'), cable: ks.has('cable'), bobble: ks.has('bobble'), heather: ks.has('heather')}; };
-art($('#art-home'), {...KNIT, seed: hashS('mejiro'), alpha: .42, knitIn: true, dur: 3400});
-art($('#art-thanks'), {...KNIT, seed: hashS('thanks' + today), alpha: .5, knitIn: true, dur: 2200});
-art($('#art-sent'), {...KNIT, seed: hashS('sent' + today), alpha: .5, knitIn: true, dur: 2200});
-art($('#art-foot'), {sw: 16, rh: 12.5, amp: 14, sc: 380, oct: 3, seed: hashS(today), alpha: .15, live: true});
-
 /* 表示モード：白が既定。ヘッダーのボタンでダークに切り替え、この端末に覚える */
 const ICON = {
   dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
@@ -640,7 +506,6 @@ function setMode(m) {
   b.innerHTML = ICON[next];
   b.setAttribute('aria-label', next === 'dark' ? 'ダークモードにする' : 'ライトモードにする');
   b.title = b.getAttribute('aria-label');
-  redrawArt();
 }
 setMode(document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light');
 $('#mode').addEventListener('click', () => setMode(document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark'));
@@ -731,7 +596,6 @@ function detail(id) {
     </div></div>
     ${i.closeup ? `<figure class="close"><img src="img/${esc(i.closeup)}.jpg" alt="${esc(i.title)}の編み目を近くから" loading="lazy"><figcaption><b>編み目</b>近くで見ると、一目ずつ手の跡が残っています。</figcaption></figure>` : ''}
     <div class="wrap">
-      <canvas class="art knit swatch" aria-hidden="true"></canvas>
       <div class="about">
         <div><h2>作品の記録</h2>${recordHTML(i)}</div>
         <div><h2>当時のタグ</h2>${tagHTML(i.tag, i.title)}
@@ -742,7 +606,6 @@ function detail(id) {
   const P = pal(i), det = $('#detail');
   det.classList.add('tint');
   ['--p0', '--p1', '--p2'].forEach((k, n) => det.style.setProperty(k, P[Math.min(n, P.length - 1)]));
-  redrawArt(); art(det.querySelector('.swatch'), itemArt(i));
   document.title = i.title + '｜Petit Palais Mejiro';
   const tr = $('#track');
   const go = n => { n = Math.max(0, Math.min(i.images.length - 1, n)); tr.scrollTo({left: n * tr.clientWidth, behavior: 'smooth'}); };
